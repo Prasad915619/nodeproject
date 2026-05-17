@@ -1,10 +1,17 @@
 const http = require('http');
-
 const fs = require('fs');
+
+const port = process.env.PORT || 3000;
 
 const server = http.createServer((req, res) => {
 
     fs.readFile('index.html', (err, data) => {
+
+        if (err) {
+            res.writeHead(404);
+            res.write("File Not Found");
+            return res.end();
+        }
 
         res.writeHead(200, {
             'Content-Type': 'text/html'
@@ -18,6 +25,6 @@ const server = http.createServer((req, res) => {
 
 });
 
-server.listen(3000);
-
-console.log("Server Started");
+server.listen(port, () => {
+    console.log("Server Running");
+});
